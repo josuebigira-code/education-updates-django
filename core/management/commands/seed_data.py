@@ -1,3 +1,5 @@
+import os
+
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 
@@ -110,11 +112,12 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         User = get_user_model()
-        username = 'admin'
-        password = 'eduupdates2026'
+        username = os.environ.get('ADMIN_USERNAME', 'admin')
+        password = os.environ.get('ADMIN_PASSWORD', 'eduupdates2026')
+        email = os.environ.get('ADMIN_EMAIL', 'admin@eduupdates.rw')
         if not User.objects.filter(username=username).exists():
-            User.objects.create_superuser(username, 'admin@eduupdates.rw', password)
-            self.stdout.write(self.style.SUCCESS(f'Admin user created: {username} / {password}'))
+            User.objects.create_superuser(username, email, password)
+            self.stdout.write(self.style.SUCCESS(f'Admin user created: {username}'))
         else:
             self.stdout.write('Admin user already exists.')
 
