@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}About Us – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-about" class="page active" style="padding-top:var(--hh)">
+  <section class="about-hero">
+    <div class="ah-bg" id="aboutHeroBg"></div>
+    <div class="orb o1" style="opacity:.5"></div>
+    <div class="container ah-content">
+      <p class="eyebrow" style="color:var(--gl)">About Us</p>
+      <h1>Connecting Rwanda's Education Community</h1>
+      <p>Education Updates Rwanda – Kivu is a community-driven platform dedicated to sharing the latest education news, scholarships, resources, and inspiring stories across Rwanda and the Great Lakes region.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-hdr" style="text-align:center"><p class="eyebrow">Our Purpose</p><h2>Mission, Vision &amp; Goal</h2></div>
+      <div class="mission-grid">
+        <div class="mc"><div class="mc-num">01</div><h3>Our Mission</h3><p>To empower Rwandan students, educators, and families with timely, accurate, and actionable education information that drives better outcomes and expanded opportunities.</p></div>
+        <div class="mc"><div class="mc-num">02</div><h3>Our Vision</h3><p>A Rwanda where every student — regardless of location or background — has access to quality education information, opportunities, and the inspiration to achieve their full potential.</p></div>
+        <div class="mc"><div class="mc-num">03</div><h3>Our Goal</h3><p>To become the most trusted and widely-used education information platform across the Great Lakes region, bridging the information gap for every student and educator.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sa">
+    <div class="container">
+      <div class="sec-hdr" style="text-align:center"><p class="eyebrow">What We Stand For</p><h2>Our Core Values</h2></div>
+      <div class="val-grid">
+        <div class="vcard"><div class="vcard-icon">🎯</div><h3>Accuracy</h3><p>We verify all information before publishing so students and families can trust every update we share.</p></div>
+        <div class="vcard"><div class="vcard-icon">⚡</div><h3>Timeliness</h3><p>Education news moves fast — we ensure critical deadlines, results, and policies reach you instantly.</p></div>
+        <div class="vcard"><div class="vcard-icon">🤝</div><h3>Inclusivity</h3><p>We serve all Rwandans — rural and urban, primary to university — ensuring no student is left behind.</p></div>
+        <div class="vcard"><div class="vcard-icon">💡</div><h3>Empowerment</h3><p>Every piece of content we produce is designed to give students the knowledge and confidence to succeed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-hdr"><p class="eyebrow">Our Journey</p><h2>Organisation History</h2></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">2020</div><div class="tl-content"><h4>YouTube Channel Founded</h4><p>Education Updates Rwanda – Kivu launched as a YouTube channel to share education news and scholarship opportunities for Rwandan students.</p></div></div>
+        <div class="tl-item"><div class="tl-year">2021</div><div class="tl-content"><h4>10,000 Subscribers Milestone</h4><p>Reached 10,000 YouTube subscribers, confirming the platform's value to Rwanda's education community.</p></div></div>
+        <div class="tl-item"><div class="tl-year">2022</div><div class="tl-content"><h4>Scholarship Database Launched</h4><p>Launched a dedicated scholarship tracking system, helping thousands of students find and apply for opportunities.</p></div></div>
+        <div class="tl-item"><div class="tl-year">2023</div><div class="tl-content"><h4>All 5 Provinces Covered</h4><p>Expanded coverage to all five provinces of Rwanda with local reporters and community contributors in each region.</p></div></div>
+        <div class="tl-item"><div class="tl-year">2024</div><div class="tl-content"><h4>Full Website Platform</h4><p>Launched this comprehensive web platform combining news, videos, resources, gallery, and scholarship tracking in one place.</p></div></div>
+        <div class="tl-item"><div class="tl-year">2025</div><div class="tl-content"><h4>680 Schools Covered</h4><p>Our network now covers 680 schools nationwide with real-time updates, exam news, and student support resources.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sa">
+    <div class="container">
+      <div class="sec-hdr" style="text-align:center"><p class="eyebrow">Our People</p><h2>Meet the Team</h2></div>
+      <div id="teamGrid" class="team-grid">
+        {% for m in team %}{% include 'core/partials/team_card.html' %}{% empty %}<div class="empty-state"><div class="es-icon">👥</div><p>No team members yet</p></div>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-hdr" style="text-align:center"><p class="eyebrow">Our Impact</p><h2>By the Numbers</h2></div>
+      <div id="impactGrid" class="impact-grid">
+        <div class="istat"><div class="istat-icon">📺</div><div class="istat-num">{{ stats.subscribers }}</div><div class="istat-lbl">YouTube Subscribers</div></div>
+        <div class="istat"><div class="istat-icon">🎬</div><div class="istat-num">{{ stats.videos }}</div><div class="istat-lbl">Videos Published</div></div>
+        <div class="istat"><div class="istat-icon">🗺️</div><div class="istat-num">{{ stats.provinces }}</div><div class="istat-lbl">Provinces Covered</div></div>
+        <div class="istat"><div class="istat-icon">🏫</div><div class="istat-num">{{ stats.schools }}</div><div class="istat-lbl">Schools Covered</div></div>
+        <div class="istat"><div class="istat-icon">🎓</div><div class="istat-num">{{ stats.scholarships }}+</div><div class="istat-lbl">Scholarships Tracked</div></div>
+        <div class="istat"><div class="istat-icon">📰</div><div class="istat-num">{{ news_count }}+</div><div class="istat-lbl">News Articles</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div class="cta-text"><h2>Join Rwanda's Education Community</h2><p>Subscribe to our YouTube channel and be part of a growing community of students, teachers, and education advocates across Rwanda and the Great Lakes.</p></div>
+      <div class="cta-acts">
+        <a href="https://youtube.com/@educationupdatesrwanda" target="_blank" rel="noopener" class="btn btn-white">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5a3 3 0 00-2.1 2.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+          Subscribe on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

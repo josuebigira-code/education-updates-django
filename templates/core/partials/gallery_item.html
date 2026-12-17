@@ -1,0 +1,4 @@
+<div class="gi{% if item.span == 2 %} gi-w2{% endif %}" onclick="openLightbox({{ index }})" title="{{ item.label }}">
+  <div class="gi-bg" style="{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover;background-position:center{% else %}background:{{ item.bg }}{% endif %}"></div>
+  <div class="gi-overlay"><div class="gi-cap">{{ item.label }}<small>{{ item.caption }}</small></div></div>
+</div>

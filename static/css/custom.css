@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════
+   Additions for the Django templates
+═══════════════════════════════════════════════ */
+a.nl, .mob-nav a { display: inline-block; }
+.mob-nav a { display: block; width: 100%; text-align: inherit; }
+
+.site-msg { padding: 13px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; border: 1px solid transparent; }
+.site-msg.success { background: #dcfce7; color: #166534; border-color: #86efac; }
+.site-msg.error { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.site-msg.info { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+.filter-select { padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface); color: var(--ink); font-size: 13px; font-family: var(--body); outline: none; cursor: pointer; }
+
+/* contact form: Django-rendered inputs */
+.contact-form-card form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form-card .fg input, .contact-form-card .fg select, .contact-form-card .fg textarea {
+  width: 100%; padding: 12px 15px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--s2); color: var(--ink); font-size: 14px; font-family: var(--body); outline: none;
+}
+.contact-form-card .fg input:focus, .contact-form-card .fg select:focus, .contact-form-card .fg textarea:focus {
+  border-color: var(--g); box-shadow: 0 0 0 3px rgba(22,128,60,.12); background: var(--surface);
+}
+
+/* textarea in CMS forms */
+.af textarea { min-height: 80px; }
+.af input[type="file"] { padding: 10px 12px; background: #fff; }
+.af .chk-input { width: auto; accent-color: var(--ac); }
+.chk-row { display: flex; flex-direction: row; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: #1e293b; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.af-hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+.field-err { font-size: 12px; color: #dc2626; font-weight: 600; margin-top: 6px; }
+.form-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.cms-card { background: #fff; border: 1px solid #e2e8f0; border-radius: var(--rl); padding: 28px; max-width: 760px; box-shadow: 0 2px 8px rgba(0,0,0,.04); display: flex; flex-direction: column; gap: 18px; }
+.cms-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.form-foot { display: flex; gap: 10px; justify-content: flex-end; padding-top: 6px; }
+.inline-form { display: inline; }
+.td-acts { display: flex; gap: 6px; white-space: nowrap; }
+.cms-preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; display: none; }
+.cms-preview.show { display: block; }
+.msg-view p { margin: 0 0 8px; font-size: 14px; color: #1e293b; }
+.msg-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; white-space: pre-wrap; line-height: 1.75; color: #1e293b; font-size: 14px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.empty-row { text-align: center; color: #64748b; padding: 36px 18px !important; }

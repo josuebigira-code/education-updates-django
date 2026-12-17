@@ -1,0 +1,20 @@
+<div class="tc">
+  <div class="tc-photo">
+    {% if m.image_url %}<div class="tc-photo-bg" style="background-image:url('{{ m.image_url }}')"></div>
+    {% else %}<div class="tc-photo-bg" style="background:{{ m.grad }}"></div>{% endif %}
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:14px;z-index:1">
+      <div style="color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85">{{ m.role }}</div>
+      <div style="color:#fff;font-size:17px;font-weight:700;font-family:var(--display)">{{ m.name }}</div>
+    </div>
+  </div>
+  <div class="tc-body">
+    <div class="tc-role">{{ m.role }}</div>
+    <h3>{{ m.name }}</h3>
+    <p>{{ m.bio }}</p>
+    <div class="tc-socials">
+      {% if m.email %}<a href="mailto:{{ m.email }}" class="tc-soc" title="Email">✉</a>{% endif %}
+      {% if m.twitter %}<a href="{{ m.twitter }}" target="_blank" rel="noopener" class="tc-soc" title="Twitter">𝕏</a>{% endif %}
+      {% if m.linkedin %}<a href="{{ m.linkedin }}" target="_blank" rel="noopener" class="tc-soc" title="LinkedIn">in</a>{% endif %}
+    </div>
+  </div>
+</div>

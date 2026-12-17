@@ -1,0 +1,47 @@
+{% extends 'cms/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block cms %}
+<div class="ap active">
+  <div class="aph"><div><h2>Dashboard</h2><p>Welcome back — here's an overview of all your content.</p></div></div>
+  <div class="ast-grid">
+    <a class="ast" href="{% url 'cms_list' 'news' %}" style="text-decoration:none"><div class="ast-icon">📰</div><div class="ast-num">{{ counts.news }}</div><div class="ast-lbl">News Articles</div></a>
+    <a class="ast" href="{% url 'cms_list' 'videos' %}" style="text-decoration:none"><div class="ast-icon">🎥</div><div class="ast-num">{{ counts.videos }}</div><div class="ast-lbl">Videos</div></a>
+    <a class="ast" href="{% url 'cms_list' 'scholarships' %}" style="text-decoration:none"><div class="ast-icon">🎓</div><div class="ast-num">{{ counts.scholarships }}</div><div class="ast-lbl">Scholarships</div></a>
+    <a class="ast" href="{% url 'cms_list' 'resources' %}" style="text-decoration:none"><div class="ast-icon">📖</div><div class="ast-num">{{ counts.resources }}</div><div class="ast-lbl">Resources</div></a>
+    <a class="ast" href="{% url 'cms_list' 'gallery' %}" style="text-decoration:none"><div class="ast-icon">🖼</div><div class="ast-num">{{ counts.gallery }}</div><div class="ast-lbl">Gallery Items</div></a>
+    <a class="ast" href="{% url 'cms_list' 'team' %}" style="text-decoration:none"><div class="ast-icon">👥</div><div class="ast-num">{{ counts.team }}</div><div class="ast-lbl">Team Members</div></a>
+  </div>
+
+  <div style="font-size:18px;font-weight:800;color:#0f172a;font-family:var(--body);margin-bottom:14px">Quick Add Content</div>
+  <div class="aqg">
+    <a class="aqc" href="{% url 'cms_create' 'news' %}" style="text-decoration:none"><div class="aqc-icon">📰</div><h4>New Article</h4><p>Add education news</p></a>
+    <a class="aqc" href="{% url 'cms_create' 'videos' %}" style="text-decoration:none"><div class="aqc-icon">🎥</div><h4>New Video</h4><p>Add YouTube video</p></a>
+    <a class="aqc" href="{% url 'cms_create' 'scholarships' %}" style="text-decoration:none"><div class="aqc-icon">🎓</div><h4>New Scholarship</h4><p>Post opportunity</p></a>
+    <a class="aqc" href="{% url 'cms_create' 'resources' %}" style="text-decoration:none"><div class="aqc-icon">📖</div><h4>New Resource</h4><p>Upload PDF / material</p></a>
+    <a class="aqc" href="{% url 'cms_create' 'gallery' %}" style="text-decoration:none"><div class="aqc-icon">🖼</div><h4>New Gallery Item</h4><p>Upload photo</p></a>
+    <a class="aqc" href="{% url 'cms_create' 'team' %}" style="text-decoration:none"><div class="aqc-icon">👥</div><h4>New Team Member</h4><p>Add team profile</p></a>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 14px;flex-wrap:wrap">
+    <div style="font-size:18px;font-weight:800;color:#0f172a;font-family:var(--body)">Recent Messages {% if unread %}<span class="ab ab-open" style="margin-left:6px">{{ unread }} unread</span>{% endif %}</div>
+    <a class="abtn abtn-gh" href="{% url 'cms_contacts' %}">View all messages</a>
+  </div>
+  <div class="atbl">
+    <table>
+      <thead><tr><th>From</th><th>Subject</th><th>Received</th><th></th></tr></thead>
+      <tbody>
+        {% for c in recent_contacts %}
+        <tr>
+          <td class="td-main">{% if not c.is_read %}<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:6px"></span>{% endif %}{{ c.name }}</td>
+          <td>{{ c.subject|default:"—" }}</td>
+          <td>{{ c.submitted_at|date:"Y-m-d" }}</td>
+          <td><a class="abtn abtn-g" href="{% url 'cms_contact_detail' c.pk %}">Open</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="empty-row">No messages yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

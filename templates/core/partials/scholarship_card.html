@@ -1,0 +1,24 @@
+<div class="sch-card">
+  <div class="sc-img"><div class="sc-img-bg" style="{% if s.image_url %}background-image:url('{{ s.image_url }}');background-size:cover;background-position:center{% else %}background:linear-gradient(135deg,#0f172a,#1e293b){% endif %}"></div>
+    <span class="sc-status badge {% if s.status == 'Closed' %}st-closed{% elif s.status == 'Coming Soon' %}st-soon{% else %}st-open{% endif %}">{{ s.status }}</span>
+  </div>
+  <div class="sc-body">
+    <div class="sc-title">{{ s.title }}</div>
+    <div class="sc-provider">🏛 {{ s.provider }} · {{ s.country }}</div>
+    {% if s.description %}<div class="sc-desc">{{ s.description }}</div>{% endif %}
+    <div class="sc-grid2">
+      <div class="sc-item"><div class="sc-item-lbl">Amount</div><div class="sc-item-val sc-amount">💰 {{ s.amount|default:"—" }}</div></div>
+      <div class="sc-item"><div class="sc-item-lbl">Level</div><div class="sc-item-val">🎓 {{ s.level|default:"—" }}</div></div>
+      <div class="sc-item"><div class="sc-item-lbl">Deadline</div><div class="sc-item-val">📅 {{ s.deadline|default:"—" }}</div></div>
+      <div class="sc-item"><div class="sc-item-lbl">Country</div><div class="sc-item-val">🌍 {{ s.country|default:"—" }}</div></div>
+    </div>
+    {% if s.eligibility %}<div style="background:var(--s2);border-radius:var(--rs);padding:12px 14px;font-size:13px;color:var(--muted)"><strong style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)">Eligibility</strong><p style="margin-top:4px">{{ s.eligibility }}</p></div>{% endif %}
+    {% if s.apply_url and s.status == 'Open' %}
+    <a href="{{ s.apply_url }}" target="_blank" rel="noopener" class="btn btn-g btn-full" style="border-radius:10px;text-decoration:none;margin-top:auto">Apply Now →</a>
+    {% elif s.status == 'Coming Soon' %}
+    <button class="btn btn-full" style="background:var(--s3);color:var(--muted);cursor:default;border-radius:10px">⏳ Opening Soon</button>
+    {% else %}
+    <button class="btn btn-full" style="background:#fee2e2;color:var(--red);cursor:default;border-radius:10px">🔒 Applications Closed</button>
+    {% endif %}
+  </div>
+</div>

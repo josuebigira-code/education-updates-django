@@ -1,0 +1,127 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}EduUpdates Rwanda – Education News, Scholarships &amp; Resources{% endblock %}</title>
+<meta name="description" content="Rwanda's most trusted source for education news, scholarships, learning resources, and inspiring stories across Rwanda and the Great Lakes region."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'css/site.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/custom.css' %}"/>
+<script>try{var t=localStorage.getItem('edu_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<div id="loadBar"></div>
+<div id="pubSite">
+
+<header class="hdr" id="siteHdr">
+  <div class="container nav-wrap">
+    <a class="logo" href="{% url 'home' %}">
+      <div class="logo-icon">📚</div>
+      <div class="logo-text">
+        <span class="logo-name">EduUpdates</span>
+        <span class="logo-tag">Rwanda · Kivu</span>
+      </div>
+    </a>
+    <nav class="pub-nav" id="pubNav">
+      <a class="nl{% if active == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a>
+      <a class="nl{% if active == 'news' %} active{% endif %}" href="{% url 'news' %}">News</a>
+      <a class="nl{% if active == 'videos' %} active{% endif %}" href="{% url 'videos' %}">Videos</a>
+      <a class="nl{% if active == 'resources' %} active{% endif %}" href="{% url 'resources' %}">Resources</a>
+      <a class="nl{% if active == 'scholarships' %} active{% endif %}" href="{% url 'scholarships' %}">Scholarships</a>
+      <a class="nl{% if active == 'gallery' %} active{% endif %}" href="{% url 'gallery' %}">Gallery</a>
+      <a class="nl{% if active == 'about' %} active{% endif %}" href="{% url 'about' %}">About</a>
+      <a class="nl{% if active == 'contact' %} active{% endif %}" href="{% url 'contact' %}">Contact</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg id="thSun" viewBox="0 0 24 24" fill="none" width="18" height="18" style="display:none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg id="thMoon" viewBox="0 0 24 24" fill="none" width="18" height="18"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a href="https://youtube.com/@educationupdatesrwanda" target="_blank" rel="noopener" class="yt-sm">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5a3 3 0 00-2.1 2.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        Subscribe
+      </a>
+      <a class="admin-pill" href="{% url 'cms_dashboard' %}">⚙ Admin CMS</a>
+    </div>
+    <button class="mob-btn" id="mobBtn" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mob-nav" id="mobNav">
+    <a href="{% url 'home' %}">🏠 Home</a>
+    <a href="{% url 'news' %}">📰 News</a>
+    <a href="{% url 'videos' %}">🎥 Videos</a>
+    <a href="{% url 'resources' %}">📖 Resources</a>
+    <a href="{% url 'scholarships' %}">🎓 Scholarships</a>
+    <a href="{% url 'gallery' %}">🖼 Gallery</a>
+    <a href="{% url 'about' %}">ℹ About</a>
+    <a href="{% url 'contact' %}">✉ Contact</a>
+    <a href="{% url 'cms_dashboard' %}" style="color:#7c3aed;font-weight:700">⚙ Admin CMS</a>
+  </div>
+</header>
+
+{% if messages %}
+<div class="container" style="padding-top:calc(var(--hh) + 16px)">
+  {% for message in messages %}
+  <div class="site-msg {{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+{% if not hide_footer %}
+<footer class="footer" id="pubFooter">
+  <div class="container footer-inner">
+    <div class="fb-brand">
+      <a class="logo" href="{% url 'home' %}" style="margin-bottom:0">
+        <div class="logo-icon">📚</div>
+        <div class="logo-text"><span class="logo-name" style="color:#fff">EduUpdates</span><span class="logo-tag">Rwanda · Kivu</span></div>
+      </a>
+      <p>Your trusted source for education news, scholarships, and learning resources across Rwanda and the Great Lakes region. Empowering students since 2020.</p>
+      <div class="socials">
+        <a href="https://youtube.com/@educationupdatesrwanda" target="_blank" class="soc-btn" title="YouTube">▶</a>
+        <a href="https://wa.me/250788000000" target="_blank" class="soc-btn" title="WhatsApp">💬</a>
+        <a href="#" class="soc-btn" title="Twitter">𝕏</a>
+        <a href="#" class="soc-btn" title="Facebook" style="font-family:serif;font-weight:700">f</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="fl"><h4>Platform</h4><a href="{% url 'home' %}">Home</a><a href="{% url 'news' %}">News</a><a href="{% url 'videos' %}">Videos</a><a href="{% url 'gallery' %}">Gallery</a><a href="{% url 'about' %}">About Us</a></div>
+      <div class="fl"><h4>Resources</h4><a href="{% url 'resources' %}">Past Papers</a><a href="{% url 'scholarships' %}">Scholarships</a><a href="{% url 'resources' %}">Study Abroad</a><a href="{% url 'resources' %}">Career Paths</a></div>
+      <div class="fl"><h4>Connect</h4><a href="{% url 'contact' %}">Contact Us</a><a href="{% url 'contact' %}">Submit a Story</a><a href="mailto:info@educationupdatesrwanda.org">info@eduupdates.rw</a><a href="tel:+250788000000">+250 788 000 000</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>© 2026 Education Updates Rwanda – Kivu. All rights reserved.</p><p>Made with ❤️ for Rwanda's students.</p></div></div>
+</footer>
+{% endif %}
+</div><!-- /pubSite -->
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">×</button>
+  <img class="lb-img" id="lbImg" src="" alt="Gallery"/>
+  <div class="lb-caption" id="lbCap"></div>
+  <div class="lb-nav">
+    <button class="lb-btn" onclick="lbNav(-1)">‹</button>
+    <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <button class="lb-btn" onclick="lbNav(1)">›</button>
+  </div>
+</div>
+
+<div class="pdf-modal" id="pdfModal">
+  <div class="pdf-modal-hdr">
+    <h3 id="pdfTitle">Document</h3>
+    <div class="pm-actions">
+      <a id="pdfDlBtn" href="#" download class="btn btn-g btn-sm" style="border-radius:8px">⬇ Download</a>
+      <button class="pm-close" onclick="closePdf()">×</button>
+    </div>
+  </div>
+  <iframe id="pdfFrame" src=""></iframe>
+</div>
+
+<div id="toast"></div>
+<script src="{% static 'js/site.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

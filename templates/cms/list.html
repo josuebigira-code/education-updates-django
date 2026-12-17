@@ -1,0 +1,76 @@
+{% extends 'cms/base.html' %}
+{% block title %}{{ conf.title }}{% endblock %}
+{% block cms %}
+<div class="ap active">
+  <div class="aph">
+    <div><h2>{{ conf.title }}</h2><p>{{ conf.desc }}</p></div>
+    <a class="abtn abtn-p abtn-lg" href="{{ add_url }}">+ {{ conf.add_label }}</a>
+  </div>
+  <div class="atbl">
+    <div class="atbl-tb">
+      <h3>All {{ conf.title }}</h3>
+      <input class="a-search" placeholder="Search…" oninput="filterRows(this.value)"/>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          {% for h in conf.table_head %}<th>{{ h }}</th>{% endfor %}
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        {% for item in items %}
+        <tr data-search="{{ item }}">
+          {% if kind == 'news' %}
+          <td><div style="width:72px;height:46px;border-radius:8px;{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover;background-position:center{% else %}background:linear-gradient(135deg,{{ item.tag_color }},#0c2a44){% endif %}"></div></td>
+          <td class="td-main">{{ item.title }}<div class="td-sub">{{ item.excerpt|truncatechars:70 }}</div></td>
+          <td>{{ item.tag }}</td>
+          <td style="white-space:nowrap">{{ item.date }}</td>
+          <td>{% if item.featured %}<span class="ab ab-feat">⭐</span>{% else %}—{% endif %}</td>
+          {% elif kind == 'videos' %}
+          <td><div style="width:72px;height:42px;border-radius:8px;background-image:url('{{ item.thumb_url }}');background-size:cover;background-position:center"></div></td>
+          <td class="td-main">{{ item.title }}<div class="td-sub">{{ item.description|truncatechars:70 }}</div></td>
+          <td><span style="font-size:12px;color:#dc2626;font-weight:600">{{ item.category }}</span></td>
+          <td>{{ item.duration }}</td>
+          <td>{{ item.views }}</td>
+          <td>{% if item.featured %}<span class="ab ab-feat">⭐</span>{% else %}—{% endif %}</td>
+          {% elif kind == 'scholarships' %}
+          <td><div style="width:52px;height:38px;border-radius:8px;{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover{% else %}background:linear-gradient(135deg,#0f172a,#1e293b){% endif %}"></div></td>
+          <td class="td-main">{{ item.title }}<div class="td-sub">{{ item.description|truncatechars:70 }}</div></td>
+          <td>{{ item.provider }}</td>
+          <td style="white-space:nowrap">{{ item.deadline }}</td>
+          <td><span class="ab {% if item.status == 'Closed' %}ab-closed{% elif item.status == 'Coming Soon' %}ab-soon{% else %}ab-open{% endif %}">{{ item.status }}</span></td>
+          <td><strong style="color:#16803C">{{ item.amount }}</strong></td>
+          {% elif kind == 'resources' %}
+          <td style="font-size:22px;text-align:center">{{ item.icon }}</td>
+          <td class="td-main">{{ item.title }}</td>
+          <td><span style="font-size:12px;font-weight:600;color:var(--g)">{{ item.category }}</span></td>
+          <td>{{ item.count }}</td>
+          <td>{% if item.pdf_href %}<a href="{{ item.pdf_href }}" target="_blank" class="abtn abtn-g" style="font-size:11px">View PDF</a>{% else %}—{% endif %}</td>
+          {% elif kind == 'gallery' %}
+          <td><div style="width:80px;height:50px;border-radius:8px;{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover;background-position:center{% else %}background:{{ item.bg }}{% endif %}"></div></td>
+          <td class="td-main">{{ item.label }}</td>
+          <td>Col-{{ item.span }}</td>
+          <td style="color:#64748b;font-size:12.5px">{{ item.caption }}</td>
+          {% elif kind == 'team' %}
+          <td><div style="width:46px;height:46px;border-radius:50%;{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover;background-position:center{% else %}background:{{ item.grad }}{% endif %}"></div></td>
+          <td class="td-main">{{ item.name }}</td>
+          <td>{{ item.role }}</td>
+          <td><div class="td-sub">{{ item.bio|truncatechars:60 }}</div></td>
+          {% endif %}
+          <td class="td-acts">
+            <a class="abtn abtn-g" href="{% url 'cms_edit' kind item.pk %}">✏️ Edit</a>
+            <form method="post" action="{% url 'cms_delete' kind item.pk %}" class="inline-form" onsubmit="return confirm('Delete this {{ conf.singular|escapejs }}? This cannot be undone.');">
+              {% csrf_token %}
+              <button type="submit" class="abtn abtn-d">🗑</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="empty-row">No items yet. Click “+ {{ conf.add_label }}” to add the first one.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

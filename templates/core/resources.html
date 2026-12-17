@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Study Resources – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-resources" class="page active" style="padding-top:var(--hh)">
+  <div class="ph"><div class="container ph-inner"><p class="eyebrow" style="color:var(--gl)">Study Resources</p><h1>Tools &amp; Materials for Students</h1><p>Past papers, guides, PDFs, career pathways, and curated video playlists — all freely accessible.</p></div></div>
+  <div class="container section">
+    <div class="filter-bar" id="resFilters">
+      {% for category in categories %}
+      <a class="filter-pill{% if category == current_category %} active{% endif %}" href="?category={{ category|urlencode }}">{{ category }}</a>
+      {% endfor %}
+    </div>
+    <div id="resListGrid" class="res-grid">
+      {% for resource in resources %}{% include 'core/partials/resource_card.html' %}{% empty %}<div class="empty-state"><div class="es-icon">📖</div><p>No resources found</p></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

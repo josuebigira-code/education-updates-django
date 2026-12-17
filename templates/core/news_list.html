@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Education News from Rwanda – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-news" class="page active" style="padding-top:var(--hh)">
+  <div class="ph"><div class="container ph-inner"><p class="eyebrow" style="color:var(--gl)">Latest Updates</p><h1>Education News from Rwanda</h1><p>Verified news, policy updates, exam schedules, and education developments across Rwanda and the Great Lakes region.</p></div></div>
+  <div class="container section">
+    <div class="filter-bar" id="newsFilters">
+      {% for tag in tags %}
+      <a class="filter-pill{% if tag == current_tag %} active{% endif %}" href="?tag={{ tag|urlencode }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+    <div id="newsListGrid" class="news-grid">
+      {% for item in news_list %}{% include 'core/partials/news_card.html' %}{% empty %}<div class="empty-state"><div class="es-icon">📰</div><p>No articles found</p></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

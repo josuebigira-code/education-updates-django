@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Photo Gallery – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-gallery" class="page active" style="padding-top:var(--hh)">
+  <div class="ph"><div class="container ph-inner"><p class="eyebrow" style="color:var(--gl)">Photo Gallery</p><h1>Education Across Rwanda &amp; Kivu</h1><p>A visual celebration of students, classrooms, graduations, and learning communities across all provinces.</p></div></div>
+  <div class="container section">
+    <div id="galFullGrid" class="gal-grid">
+      {% for item in gallery %}{% include 'core/partials/gallery_item.html' with index=forloop.counter0 %}{% empty %}<div class="empty-state" style="grid-column:span 3"><div class="es-icon">🖼</div><p>No gallery items yet</p></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{{ gallery_data|json_script:"gallery-data" }}
+{% endblock %}

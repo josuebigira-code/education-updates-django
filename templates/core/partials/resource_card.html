@@ -1,0 +1,23 @@
+{% with pdf=resource.pdf_href cover=resource.cover_url %}
+<div class="res-card">
+  <div class="rc-cover" style="{% if cover %}background-image:url('{{ cover }}'){% else %}background:linear-gradient(135deg,{{ resource.color_pale|default:'#f1f5f9' }},{{ resource.color_pale|default:'#f1f5f9' }}){% endif %}">
+    {% if cover %}<div class="rc-cover-bg" style="background-image:url('{{ cover }}')"></div>{% endif %}
+    <span class="rc-icon-big">{{ resource.icon|default:'📄' }}</span>
+    {% if pdf %}<span class="rc-pdf-badge">PDF</span>{% endif %}
+  </div>
+  <div class="rc-body">
+    <span class="rc-cat">{{ resource.category|default:'Resource' }}</span>
+    <h3>{{ resource.title }}</h3>
+    <p>{{ resource.desc }}</p>
+    {% if resource.count %}<span style="font-size:12px;font-weight:700;color:var(--muted2)">{{ resource.count }}</span>{% endif %}
+    <div class="rc-footer">
+      {% if pdf %}
+      <button class="rc-btn rc-btn-view" onclick="event.stopPropagation();openPdf('{{ pdf|escapejs }}','{{ resource.title|escapejs }}')">👁 Read</button>
+      <a class="rc-btn rc-btn-dl" href="{{ pdf }}" download target="_blank" onclick="event.stopPropagation()">⬇ Download</a>
+      {% else %}
+      <a class="rc-btn rc-btn-view" href="{% url 'resources' %}" style="flex:2">View Resource</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endwith %}

@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Sign In – EduUpdates Rwanda CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'css/site.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/custom.css' %}"/>
+</head>
+<body>
+<div id="adminLogin" class="show">
+  <div class="lb-box">
+    <div class="lb-logo"><div class="lb-logo-ic">📚</div><div class="lb-logo-txt"><h3>EduUpdates Rwanda</h3><span>Content Management System</span></div></div>
+    <h2>Admin Sign In</h2>
+    <p>Sign in to manage your site content</p>
+    {% if form.errors %}
+    <div class="lb-err show" style="display:block;margin-bottom:14px">Invalid username or password.</div>
+    {% endif %}
+    <form method="post" style="display:flex;flex-direction:column;gap:15px;margin-top:4px">
+      {% csrf_token %}
+      <div class="af"><label for="id_username">Username</label><input type="text" name="username" id="id_username" placeholder="admin" autofocus required value="{{ form.username.value|default:'' }}"/></div>
+      <div class="af"><label for="id_password">Password</label><input type="password" name="password" id="id_password" placeholder="••••••••" required/></div>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}"/>{% endif %}
+      <button type="submit" style="background:var(--ac);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--body)">Sign In →</button>
+    </form>
+    <p style="text-align:center;margin-top:18px"><a href="{% url 'home' %}" style="color:#64748b;font-size:13px">← Back to website</a></p>
+  </div>
+</div>
+</body>
+</html>

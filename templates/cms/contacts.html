@@ -1,0 +1,41 @@
+{% extends 'cms/base.html' %}
+{% block title %}Messages{% endblock %}
+{% block cms %}
+<div class="ap active">
+  <div class="aph">
+    <div><h2>Messages</h2><p>Contact form submissions — open a message to read it in full.</p></div>
+    <div style="display:flex;gap:8px">
+      <a class="abtn {% if not unread_only %}abtn-p{% else %}abtn-gh{% endif %}" href="{% url 'cms_contacts' %}">All</a>
+      <a class="abtn {% if unread_only %}abtn-p{% else %}abtn-gh{% endif %}" href="?filter=unread">Unread</a>
+    </div>
+  </div>
+  <div class="atbl">
+    <div class="atbl-tb">
+      <h3>All Messages</h3>
+      <input class="a-search" placeholder="Search…" oninput="filterRows(this.value)"/>
+    </div>
+    <table>
+      <thead><tr><th>From</th><th>Email</th><th>Subject</th><th>Received</th><th>Actions</th></tr></thead>
+      <tbody id="rows">
+        {% for c in items %}
+        <tr data-search="{{ c.name }} {{ c.email }} {{ c.subject }}">
+          <td class="td-main">{% if not c.is_read %}<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:7px"></span>{% endif %}<a href="{% url 'cms_contact_detail' c.pk %}" style="color:inherit">{{ c.name }}</a></td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.subject|default:"—" }}</td>
+          <td style="white-space:nowrap">{{ c.submitted_at|date:"Y-m-d" }}</td>
+          <td class="td-acts">
+            <a class="abtn abtn-g" href="{% url 'cms_contact_detail' c.pk %}">Open</a>
+            <form method="post" action="{% url 'cms_contact_delete' c.pk %}" class="inline-form" onsubmit="return confirm('Delete this message? This cannot be undone.');">
+              {% csrf_token %}
+              <button type="submit" class="abtn abtn-d">🗑</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty-row">No messages yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

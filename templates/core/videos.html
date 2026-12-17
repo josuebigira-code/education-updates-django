@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Videos – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-videos" class="page active" style="padding-top:var(--hh)">
+  <div class="ph"><div class="container ph-inner"><p class="eyebrow" style="color:var(--gl)">Video Content</p><h1>Watch. Learn. Share.</h1><p>Hundreds of videos covering scholarships, exam prep, university guides, careers, and student stories.</p></div></div>
+  <div class="container section">
+    <div class="filter-bar" id="videoFilters">
+      {% for category in categories %}
+      <a class="filter-pill{% if category == current_category %} active{% endif %}" href="?category={{ category|urlencode }}">{{ category }}</a>
+      {% endfor %}
+    </div>
+    <div id="videosGrid" class="vid-grid">
+      {% for video in videos %}{% include 'core/partials/video_card.html' %}{% empty %}<div class="empty-state"><div class="es-icon">🎥</div><p>No videos found</p></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

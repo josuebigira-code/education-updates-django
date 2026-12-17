@@ -1,0 +1,64 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}Admin CMS{% endblock %} – EduUpdates Rwanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{% static 'css/site.css' %}"/>
+<link rel="stylesheet" href="{% static 'css/custom.css' %}"/>
+</head>
+<body>
+<div id="adminApp" class="on">
+  <header class="adm-hdr">
+    <div class="adm-logo">📚 EduUpdates <span>CMS</span></div>
+    <span class="adm-badge">Admin</span>
+    <div class="adm-sp"></div>
+    <a class="adm-view" href="{% url 'home' %}">🌐 View Site</a>
+    <div class="adm-user"><div class="adm-av">{{ request.user.username|first|upper }}</div><span>{{ request.user.username }}</span></div>
+    <form method="post" action="{% url 'cms_logout' %}" class="inline-form">
+      {% csrf_token %}
+      <button type="submit" class="adm-logout">Sign out</button>
+    </form>
+  </header>
+  <div class="adm-body">
+    <aside class="adm-side">
+      <div class="sb-sec">
+        <div class="sb-lbl">Overview</div>
+        <a class="ni{% if section == 'dashboard' %} active{% endif %}" href="{% url 'cms_dashboard' %}"><span class="nio">📊</span>Dashboard</a>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Content</div>
+        <a class="ni{% if section == 'news' %} active{% endif %}" href="{% url 'cms_list' 'news' %}"><span class="nio">📰</span>News<span class="nic">{{ nav_counts.news }}</span></a>
+        <a class="ni{% if section == 'videos' %} active{% endif %}" href="{% url 'cms_list' 'videos' %}"><span class="nio">🎥</span>Videos<span class="nic">{{ nav_counts.videos }}</span></a>
+        <a class="ni{% if section == 'scholarships' %} active{% endif %}" href="{% url 'cms_list' 'scholarships' %}"><span class="nio">🎓</span>Scholarships<span class="nic">{{ nav_counts.scholarships }}</span></a>
+        <a class="ni{% if section == 'resources' %} active{% endif %}" href="{% url 'cms_list' 'resources' %}"><span class="nio">📖</span>Resources<span class="nic">{{ nav_counts.resources }}</span></a>
+        <a class="ni{% if section == 'gallery' %} active{% endif %}" href="{% url 'cms_list' 'gallery' %}"><span class="nio">🖼</span>Gallery<span class="nic">{{ nav_counts.gallery }}</span></a>
+        <a class="ni{% if section == 'team' %} active{% endif %}" href="{% url 'cms_list' 'team' %}"><span class="nio">👥</span>Team<span class="nic">{{ nav_counts.team }}</span></a>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Inbox</div>
+        <a class="ni{% if section == 'contacts' %} active{% endif %}" href="{% url 'cms_contacts' %}"><span class="nio">💬</span>Messages<span class="nic">{{ nav_counts.contacts }}</span></a>
+        <a class="ni{% if section == 'subscribers' %} active{% endif %}" href="{% url 'cms_subscribers' %}"><span class="nio">📧</span>Subscribers<span class="nic">{{ nav_counts.subscribers }}</span></a>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Settings</div>
+        <a class="ni{% if section == 'stats' %} active{% endif %}" href="{% url 'cms_stats' %}"><span class="nio">📈</span>Site Stats</a>
+      </div>
+      <div class="sb-foot"><a class="ni" href="{% url 'home' %}"><span class="nio">🌐</span>Back to Site</a></div>
+    </aside>
+    <main class="adm-main">
+      {% if messages %}
+        {% for message in messages %}
+        <div class="site-msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% block cms %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="{% static 'js/cms.js' %}"></script>
+</body>
+</html>

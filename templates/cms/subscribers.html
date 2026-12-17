@@ -1,0 +1,29 @@
+{% extends 'cms/base.html' %}
+{% block title %}Subscribers{% endblock %}
+{% block cms %}
+<div class="ap active">
+  <div class="aph"><div><h2>Subscribers</h2><p>Newsletter email list</p></div></div>
+  <div class="atbl">
+    <div class="atbl-tb"><h3>All Subscribers</h3><input class="a-search" placeholder="Search…" oninput="filterRows(this.value)"/></div>
+    <table>
+      <thead><tr><th>Email</th><th>Subscribed</th><th>Actions</th></tr></thead>
+      <tbody id="rows">
+        {% for s in items %}
+        <tr data-search="{{ s.email }}">
+          <td class="td-main">{{ s.email }}</td>
+          <td>{{ s.created_at|date:"Y-m-d" }}</td>
+          <td class="td-acts">
+            <form method="post" action="{% url 'cms_subscriber_delete' s.pk %}" class="inline-form" onsubmit="return confirm('Remove this subscriber?');">
+              {% csrf_token %}
+              <button type="submit" class="abtn abtn-d">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="empty-row">No subscribers yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

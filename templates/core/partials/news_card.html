@@ -1,0 +1,19 @@
+<article class="news-card" onclick="location.href='{% url 'news_detail' item.pk %}'" style="cursor:pointer">
+  <div class="nc-img">
+    <div class="nc-img-bg" style="{% if item.image_url %}background-image:url('{{ item.image_url }}');background-size:cover;background-position:center{% else %}background:linear-gradient(135deg,{{ item.tag_color }},{{ item.tag_color }}aa,#0c2a44){% endif %}"></div>
+    <span class="nc-tag badge" style="background:{{ item.tag_color }}22;color:{{ item.tag_color }};border:1px solid {{ item.tag_color }}44">{{ item.tag }}</span>
+  </div>
+  <div class="nc-body">
+    <div class="nc-meta">
+      <span>📅 {{ item.date }}</span>
+      {% if item.source %}<span class="nc-meta-dot"></span><span>{{ item.source }}</span>{% endif %}
+      {% if item.province %}<span class="nc-meta-dot"></span><span>📍{{ item.province }}</span>{% endif %}
+    </div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.excerpt|truncatechars:130 }}</p>
+    <div class="nc-footer">
+      <span class="nc-read">Read more →</span>
+      <span class="nc-time">⏱ {{ item.read_time|default:"3 min read" }}</span>
+    </div>
+  </div>
+</article>

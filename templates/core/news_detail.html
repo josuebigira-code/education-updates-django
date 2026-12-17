@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} – EduUpdates Rwanda{% endblock %}
+{% block content %}
+<div id="p-newsDetail" class="page active" style="padding-top:var(--hh)">
+  <div id="ndWrap" class="nd-wrap">
+    <a class="back-btn" href="{% url 'news' %}">← Back to News</a>
+    <div class="nd-hero"><div class="nd-hero-bg" style="{% if article.image_url %}background-image:url('{{ article.image_url }}');background-size:cover;background-position:center{% else %}background:linear-gradient(135deg,{{ article.tag_color }}cc,#0c2a44){% endif %}"></div></div>
+    <div class="nd-meta">
+      <span class="badge" style="background:{{ article.tag_color }}22;color:{{ article.tag_color }};border:1px solid {{ article.tag_color }}44">{{ article.tag }}</span>
+      <span style="font-size:13px;color:var(--muted2)">📅 {{ article.date }}</span>
+      {% if article.source %}<span style="font-size:13px;color:var(--muted2)">· ✍ {{ article.source }}</span>{% endif %}
+      <span style="font-size:13px;color:var(--muted2)">⏱ {{ article.read_time|default:"3 min read" }}</span>
+    </div>
+    <h1 class="nd-title">{{ article.title }}</h1>
+    <p class="nd-excerpt">{{ article.excerpt }}</p>
+    <div class="nd-body">
+      {% for line in article.paragraphs %}<p>{{ line }}</p>{% endfor %}
+    </div>
+    {% if article.province %}
+    <div class="nd-province" style="margin-top:32px">📍 <div><strong>Province / Region:</strong><span style="color:var(--muted);margin-left:8px">{{ article.province }}</span></div></div>
+    {% endif %}
+    <div class="nd-cta">
+      {% if article.link_url %}<a href="{{ article.link_url }}" target="_blank" rel="noopener" class="btn btn-g">{{ article.link_label|default:"Read More" }} →</a>{% endif %}
+      <a class="btn btn-outline" href="{% url 'news' %}">← Back to News</a>
+    </div>
+    {% if related %}
+    <div style="margin-top:64px;padding-top:40px;border-top:2px solid var(--border)">
+      <h2 style="font-size:22px;margin-bottom:24px">Related Articles</h2>
+      <div class="news-grid">
+        {% for item in related %}{% include 'core/partials/news_card.html' %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
